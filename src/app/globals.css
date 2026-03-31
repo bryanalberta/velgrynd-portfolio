@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ========== Premium Zinc + Neo‑Cyberpunk ========== */
+:root{
+  --background:#09090b;      /* zinc-950 */
+  --foreground:#f4f4f5;      /* zinc-100 text */
+  --panel:rgba(255,255,255,.05);
+  --border:rgba(255,255,255,.10);
+
+  --neon-cyan:#22d3ee;
+  --neon-magenta:#c084fc;
+  --neon-yellow:#f59e0b;
+  --btn:#8b5cf6;             /* violet-500 */
+}
+
+/* base */
+html, body, :root{ height:100%; }
+body{
+  background:var(--background);
+  color:var(--foreground);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:where(button,a,input,textarea,select):focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px color-mix(in oklab, var(--neon-cyan) 55%, transparent);
+  border-radius:.6rem;
+}
+::selection{
+  background: color-mix(in oklab, var(--neon-magenta) 30%, transparent);
+  color: var(--neon-cyan);
+}
+
+.neon-ring{
+  box-shadow:
+    0 0 0 1px var(--border) inset,
+    0 0 12px color-mix(in oklab, var(--neon-cyan) 25%, transparent),
+    0 0 24px color-mix(in oklab, var(--neon-magenta) 18%, transparent);
+}
+/* ==== Neon border: STATIC (no spin) ==== */
+.neon-border {
+  position: relative;
+  isolation: isolate;
+}
+.neon-border::before {
+  content: "";
+  position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--neon-magenta) 60%, transparent),
+    color-mix(in oklab, var(--neon-cyan) 60%, transparent),
+    color-mix(in oklab, var(--neon-yellow) 60%, transparent),
+    color-mix(in oklab, var(--neon-magenta) 60%, transparent)
+  );
+  filter: blur(10px);
+  opacity: .42;
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  @apply bg-zinc-900/50 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+/* Scrollbar Elegan */
+::-webkit-scrollbar {
+  width: 8px; /* Lebih tipis */
+}
+::-webkit-scrollbar-track {
+  background: #09090b; 
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a; /* Zinc-800 */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6; /* Violet-500 */
+}
+
+/* ==== Marquee ==== */
+.marquee { display:flex; gap:2.5rem; min-width:100%; animation: marquee 24s linear infinite; }
+@keyframes marquee { from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+@keyframes fadeIn { from { opacity: 0; transform: scale(.995);} to { opacity: 1; transform: scale(1);} }
