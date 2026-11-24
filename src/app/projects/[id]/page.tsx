@@ -5,15 +5,44 @@ import { ExternalLink, Github } from "lucide-react";
 import BackButton from "@/components/BackButton";
 import Image from "next/image";
 import { supabase } from "@/lib/supabaseClient";
+import { featuredProjects } from "@/data/projects";
 
-export async function generateStaticParams() {
-  const { data } = await supabase.from("projects").select("id");
-  if (!data) return [];
-  return data.map((p) => ({ id: p.id.toString() }));
+type Params = Promise<{ id: string }>;
+
+type ProjectRow = {
+  title: string;
+  description: string;
+  tech?: string | null;
+  repo?: string | null;
+  link?: string | null;
+  image_url?: string | null;
+};
+
+// Proyek statis (src/data/projects.ts) dulu, lalu fallback ke tabel Supabase
+async function loadProject(id: string): Promise<ProjectRow | null> {
+  const local = featuredProjects.find((p) => p.slug === id);
+  if (local) {
+    return {
+      title: local.title,
+      description: local.description,
+      tech: local.tags.join(", "),
+      repo: local.repo,
+      link: local.href,
+      image_url: local.image,
+    };
+  }
+  const { data, error } = await supabase.from("projects").select("*").eq("id", id).single();
+  return error || !data ? null : data;
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const { data } = await supabase.from("projects").select("*").eq("id", params.id).single();
+export async function generateStaticParams() {
+  const local = featuredProjects.map((p) => ({ id: p.slug }));
+  const { data } = await supabase.from("projects").select("id");
+  return [...local, ...(data ?? []).map((p) => ({ id: p.id.toString() }))];
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const data = await loadProject((await params).id);
   if (!data) return {};
   return {
     title: data.title,
@@ -21,10 +50,10 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export default async function ProjectPage({ params }: { params: { id: string } }) {
-  const { data: p, error } = await supabase.from("projects").select("*").eq("id", params.id).single();
-  
-  if (error || !p) return notFound();
+export default async function ProjectPage({ params }: { params: Params }) {
+  const p = await loadProject((await params).id);
+
+  if (!p) return notFound();
 
   const tags = p.tech ? p.tech.split(",").map((t: string) => t.trim()) : [];
 

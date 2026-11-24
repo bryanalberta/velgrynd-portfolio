@@ -17,6 +17,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "retailscope",
+    title: "RetailScope",
+    description:
+      "Platform analitik retail Indonesia berbasis web: tren penjualan, Pareto 80/20, Market Basket Analysis (Apriori), segmentasi pelanggan RFM + K-Means++, prediksi churn & CLV, plus pipeline Apache Spark (PySpark). Semua data diproses di browser lewat Web Worker, mendukung upload CSV/XLSX hingga 120 MB.",
+    tags: ["Big Data", "RFM + K-Means++", "Apriori", "PySpark", "Web Worker", "JavaScript"],
+    href: "https://retail-scope-one.vercel.app",
+    repo: "https://github.com/bryanalberta/Retail-Scope",
+    image: "/images/retailscope.jpg",
+    stack: ["JavaScript", "Web Worker", "IndexedDB", "SheetJS", "PySpark", "Vercel"],
+  },
+  {
     slug: "mlbb-esports-hub",
     title: "MLBB Esports Hub",
     description: "Katalog pemain, favorit, dan statistik ringan dengan Next.js + ISR.",
@@ -53,6 +64,9 @@ export const projects: Project[] = [
     stack: ["MDX", "OG", "Next.js"],
   },
 ];
+
+// Proyek statis yang sudah selesai: tampil di beranda bersama proyek dari Supabase
+export const featuredProjects: Project[] = projects.filter((p) => !p.wip);
 
 // Buat index cepat agar tidak salah ekspor
 const bySlug = new Map<string, Project>(projects.map((p) => [p.slug, p]));

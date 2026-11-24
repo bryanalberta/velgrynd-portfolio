@@ -3,6 +3,7 @@ import Section from "@/components/Section";
 import ProjectsGrid from "@/components/ProjectGrid";
 import ContactForm from "@/components/ContactForm";
 import { supabase } from "@/lib/supabaseClient";
+import { featuredProjects } from "@/data/projects";
 import { Code2, MonitorPlay, Sparkles } from "lucide-react";
 
 export const metadata = { title: "Home", description: "Portfolio Velgrynd" };
@@ -17,11 +18,12 @@ async function getSupabaseProjects() {
     image: p.image_url,
     tags: p.tech ? p.tech.split(",").map((t: string) => t.trim()) : [],
     href: p.link,
+    repo: p.repo,
   }));
 }
 
 export default async function Page() {
-  const dbProjects = await getSupabaseProjects();
+  const dbProjects = [...featuredProjects, ...(await getSupabaseProjects())];
 
   return (
     <>

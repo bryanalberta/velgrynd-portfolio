@@ -5,8 +5,8 @@ import { getProject } from "@/data/projects";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OG({ params }: { params: { slug: string } }) {
-  const p = getProject(params.slug);
+export default async function OG({ params }: { params: Promise<{ id: string }> }) {
+  const p = getProject((await params).id);
 
   if (!p) {
     return new ImageResponse(
